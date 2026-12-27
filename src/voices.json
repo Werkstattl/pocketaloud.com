@@ -1,0 +1,200 @@
+{
+  "en": {
+    "name": "English",
+    "text": "The first train of the morning followed the lake. Across the water, the mountains were turning gold.",
+    "voices": [
+      {
+        "name": "Eleanor",
+        "duration": 5.25,
+        "peaks": "44444mj6ixlc8aqyCwdqBwuvvvhesqsjjlni9574444b8hrg9korqnjiga4hAypvdoEnfma7szuwgqrjd754"
+      },
+      {
+        "name": "Edith",
+        "duration": 5.3,
+        "peaks": "4444au98xEkfgjyxwratstvsqm8jrqsbmmni9b6444cbbtvi9xnwrnnke57uwrwndwsdsfegxvrmjwpieb54"
+      },
+      {
+        "name": "Otis",
+        "duration": 5.5,
+        "peaks": "4444655wc9vpjdjunnqkvvutonl8xtrrlpuod985544divkikvqAsoklf54fxypqeuvlrshlxrqqiEsidd65"
+      },
+      {
+        "name": "Frank",
+        "duration": 5.225,
+        "peaks": "4444gobgExpbftwtrhrsuvqpmcjysqhkmrkaa85444adAxpctoAwrmjd64itwuuinrmeq9jrxspogwtjca74"
+      }
+    ]
+  },
+  "de": {
+    "name": "Deutsch",
+    "text": "Der erste Zug am Morgen fuhr am See entlang. Am anderen Ufer leuchteten die Berge schon golden.",
+    "voices": [
+      {
+        "name": "Anna",
+        "duration": 6.8,
+        "peaks": "444xlEnbfaefenmpBki7ctpjdige7fb854444444444kcruwmg9g8wkCAbcbdcgxjggdgcnnc87444444444"
+      },
+      {
+        "name": "Mia",
+        "duration": 6.675,
+        "peaks": "444uozrdh9ekcpvsvDon7ovpokpllcnhd55444444444qgBEriuekfBrBvdf7lhpsfigogqmdfd554444444"
+      },
+      {
+        "name": "Lukas",
+        "duration": 6.675,
+        "peaks": "4449xjBjamfoiellrCot9iCplkiihbja754444444444iewwtnq7n9zkAEfdffj9uofjijhmc87444444444"
+      },
+      {
+        "name": "Paul",
+        "duration": 6.675,
+        "peaks": "4447wiEmajikfbposAip8cunpglem9hg854444444444mctDupoafdqsvCgbefg9vldljkenca7444444444"
+      }
+    ]
+  },
+  "es": {
+    "name": "Español",
+    "text": "El primer tren de la mañana bordeaba el lago. Al otro lado, las montañas se teñían de dorado.",
+    "voices": [
+      {
+        "name": "Sofia",
+        "duration": 6.3,
+        "peaks": "4444wnlpuDg7vztzvrruqtomfnroplink9844444444sywjEuxtpd4jrgvqdqztcq6nrrplolokjc8444444"
+      },
+      {
+        "name": "Elena",
+        "duration": 6.5,
+        "peaks": "4444jcajrv8csqqssggilomlfiqoqhdig8744444446oEqdtrAjf64bo9jg6xqi9cifhhomllkgh97444444"
+      },
+      {
+        "name": "Pablo",
+        "duration": 5.575,
+        "peaks": "4444fy7owyygeAzAyupsrwgndmmknfhd87544444448wEbrwytde64ouiwk7yAAfpfqorupliggca6444444"
+      },
+      {
+        "name": "Mateo",
+        "duration": 5.925,
+        "peaks": "4444hehmuEqatAuwniiosuif9jnjkdfd7754444444fmDftvvBke85dicjg8uAApogegktrjfeeb76444444"
+      }
+    ]
+  },
+  "fr": {
+    "name": "Français",
+    "text": "Le premier train du matin longeait le lac. Sur l’autre rive, les montagnes se teintaient d’or.",
+    "voices": [
+      {
+        "name": "Amelie",
+        "duration": 6.475,
+        "peaks": "4444tv9zBEucjxrptipussriDrurj68744444444449nzvrbnjytka4hDwyqxyzjnaqlqrqoh75444444444"
+      },
+      {
+        "name": "Lea",
+        "duration": 6.325,
+        "peaks": "4444ti7yBEi8hymlnfepilqlowljga4654444444444axug8jeqo7544gzwBgvwtdfjl6ogic85444444444"
+      },
+      {
+        "name": "Theo",
+        "duration": 6.626,
+        "peaks": "44448q9bEtv9bolfjl9mkjoihxqoha5754444444444bxpwajdnn9859okqftsnbgambqmijc65444444444"
+      },
+      {
+        "name": "Baptiste",
+        "duration": 5.825,
+        "peaks": "4444cn9yBClboAhkvmlyprkdBqolc57544444444446gEDcimszib85itqueBCpec8tcnhrpa64444444444"
+      }
+    ]
+  },
+  "it": {
+    "name": "Italiano",
+    "text": "Il primo treno del mattino costeggiava il lago. Sull’altra sponda, le montagne si tingevano d’oro.",
+    "voices": [
+      {
+        "name": "Francesca",
+        "duration": 6.9,
+        "peaks": "4445e6gijjguklnfj6bhjcc9fawpugjicad64444448jmElaob7jheff6flifnphidb6feqimgficc744444"
+      },
+      {
+        "name": "Alessandro",
+        "duration": 6.85,
+        "peaks": "4445d7pBEtjwwrohk8jBxah7k9spniegb6b64444446fnwtboibjkfeh7eoqnpzxCpedliwsvncgbb644444"
+      },
+      {
+        "name": "Giorgio",
+        "duration": 6.875,
+        "peaks": "4445d7hopolvnkpfm9dmldf9i8zmqfji99a54444447hmEjeoa5mgcfg6ijmgqrlmfd9idpkqkhgcb544444"
+      },
+      {
+        "name": "Davide",
+        "duration": 7.15,
+        "peaks": "4444d7jsqnjqojqfg6gmhd9fdewlthkfaca54444447mqEnfka6kefkd5gpjielkklbbggronjfjfb554444"
+      }
+    ]
+  },
+  "pt": {
+    "name": "Português (Brasil)",
+    "text": "O primeiro trem da manhã seguia pela margem do lago. Do outro lado, as montanhas ficavam douradas.",
+    "voices": [
+      {
+        "name": "Juliana",
+        "duration": 8.45,
+        "peaks": "444j8moqCi6mskrhghgc9j9jm4rpijhafehpg7a544444fnuE8prpgda44njjmbnmj8ddpfghonfab984444"
+      },
+      {
+        "name": "Larissa",
+        "duration": 7.725,
+        "peaks": "444g9oprEobkmjvoqmnbhbgpo5sumumekioBj7b7444446qqEdptEzkhcjmjnilnj8d8vvijlnvicc764444"
+      },
+      {
+        "name": "Gustavo",
+        "duration": 7.05,
+        "peaks": "4445fguuBqcntvuqqpspqgfv8qBqrtltnqosi674444444mrxhtrywghbfmpqayEqaikAlxtxqnbfok74444"
+      },
+      {
+        "name": "Caio",
+        "duration": 6.45,
+        "peaks": "4444bbsqynhituurjodlgez7uxunrihhlppi6644444444krEohtuwna98lktiqupbaptnntpoda99744444"
+      }
+    ]
+  },
+  "ru": {
+    "name": "Русский",
+    "text": "Первый утренний поезд шёл вдоль озера. На другом берегу горы уже золотились на солнце.",
+    "voices": [
+      {
+        "name": "Olga",
+        "duration": 7.2,
+        "peaks": "4445tmkigdknqiqxk7ckteetdnekhb544444444444ukofnjvoirbEqhfilroseinbgf9nh98a4444444444"
+      },
+      {
+        "name": "Tatiana",
+        "duration": 7.425,
+        "peaks": "444dElrgpcrxvgsth6aqpjutevlsle44444444444zurtmujywjqjwohlpoptvimq9pl8soe7i7444444444"
+      },
+      {
+        "name": "Sergei",
+        "duration": 6.725,
+        "peaks": "4444wvszmarpn7vzj9drf8wkfdlgb5444444444449nmtfvkuzeq9Etmbkferxbkj9dcke9a855444444444"
+      },
+      {
+        "name": "Alexei",
+        "duration": 6.95,
+        "peaks": "4444zrthifyzt9qxj9ffvedwbkglea444444444444miqszylqtlgvEt5kkoorfkohfhemf8b74444444444"
+      }
+    ]
+  },
+  "hi": {
+    "name": "हिन्दी",
+    "text": "सुबह की पहली ट्रेन झील के किनारे चल रही थी। उस पार पहाड़ सुनहरे हो रहे थे।",
+    "voices": [
+      {
+        "name": "Priya",
+        "duration": 6.925,
+        "peaks": "4446ggqhddiknkd7Ewnb9if8i9omkmjankfgha8c854444444bg86ssk8halj98nkhppenhii8dd85444444"
+      },
+      {
+        "name": "Arjun",
+        "duration": 6.35,
+        "peaks": "4445lsst7q9twvwdkwEBhbvtgpjptqms8pqjkj7cd6444444445p94tumfnovjdACCvlommo9he744444444"
+      }
+    ]
+  }
+}
