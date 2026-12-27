@@ -16,7 +16,9 @@ for (const [locale, page] of [['en', ''], ['de', 'de/']]) {
     assert.match(html, /hreflang="de"/);
     assert.match(html, /hreflang="en"/);
     assert.match(html, /https:\/\/play.google.com\/store\/apps\/details\?id=com\.werkstattl\.englisay2/);
-    assert.match(html, /https:\/\/github.com\/Werkstattl\/nativevoice/);
+    const source = 'https://github.com/Werkstattl/pocketaloud';
+    assert.ok(html.includes(`href="${source}"`), 'Missing direct app repository link');
+    assert.ok(html.includes(`href="${source}/blob/main/docs/USAGE.md"`), 'Missing direct user guide link');
     assert.match(html, /NativeVoice/);
     assert.match(html, /Premium/);
     assert.match(html, /<audio\b[^>]*preload="none"/);
