@@ -1,6 +1,6 @@
 # PocketAloud website
 
-English and German product pages for [PocketAloud for Android](https://github.com/Werkstattl/nativevoice), formerly NativeVoice. The website plays recorded examples. The Android app generates speech on the device.
+English and German product pages for [PocketAloud for Android](https://github.com/Werkstattl/pocketaloud), formerly NativeVoice. The website plays recorded examples. The Android app generates speech on the device.
 
 ## Local development
 
@@ -32,6 +32,6 @@ The build reads `SITE_URL` from GitHub Pages and uses its path for assets, langu
 
 ## Sources
 
-The app icon follows the [Android logo](https://github.com/Werkstattl/nativevoice/blob/944daf99e740c506d85119f019ca38100f9d9662c513049511bbc1f769e0aee1/app/src/main/res/drawable/logo.xml). The train illustration was generated for the original sample passage. The 30 synthetic speech recordings were made locally from the [app's Kotlin speech engine](https://github.com/Werkstattl/nativevoice/blob/944daf99e740c506d85119f019ca38100f9d9662c513049511bbc1f769e0aee1/docs/SPEECH.md) at 1× using KittenTTS 2 Pico INT4, eSpeak NG 1.52.0 and ONNX Runtime 1.28.0 on a desktop JVM. Levels were adjusted for comparison and the recordings encoded as 24 kHz MP3. They are not recordings of real people or captures from a phone.
+The app icon follows the [Android logo](https://github.com/Werkstattl/pocketaloud/blob/944daf99e740c506d85119f019ca38100f9d9662c513049511bbc1f769e0aee1/app/src/main/res/drawable/logo.xml). The train illustration was generated for the original sample passage. The 30 synthetic speech recordings were made locally from the [app's Kotlin speech engine](https://github.com/Werkstattl/pocketaloud/blob/944daf99e740c506d85119f019ca38100f9d9662c513049511bbc1f769e0aee1/docs/SPEECH.md) at 1× using KittenTTS 2 Pico INT4, eSpeak NG 1.52.0 and ONNX Runtime 1.28.0 on a desktop JVM. Levels were adjusted for comparison and the recordings encoded as 24 kHz MP3. They are not recordings of real people or captures from a phone.
 
 The site serves DM Sans and Newsreader locally via Fontsource. See the [DM Sans](public/dm-sans-LICENSE.txt) and [Newsreader](public/newsreader-LICENSE.txt) OFL notices. The `svgo` dependency overrides select patched CSS parser and DOM packages for the build tools; revisit them when updating Astro.
