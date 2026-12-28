@@ -13,6 +13,26 @@ const url = (path: string) => new URL(path, Astro.site).href;
 const source = 'https://github.com/Werkstattl/pocketaloud';
 const play = `https://play.google.com/store/apps/details?id=com.werkstattl.englisay2&hl=${lang}`;
 const policy = 'https://werkstattl.com/legal/';
+const trailer = 'https://www.youtube.com/watch?v=qldeh4Vk5ys';
+const poster = `${base}trailer-${lang}.jpg`;
+const locale = { en: 'en_US', de: 'de_DE' };
+const canonical = url(home[lang]);
+const siteId = url(`${home.en}#website`);
+const metadata = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite', '@id': siteId, name: 'PocketAloud', url: url(home.en),
+      inLanguage: ['en', 'de'],
+      publisher: { '@type': 'Organization', name: 'Werkstattl', url: 'https://werkstattl.com/' },
+    },
+    {
+      '@type': 'WebPage', url: canonical, name: t.title, description: t.description,
+      isPartOf: { '@id': siteId }, inLanguage: lang, image: url(poster),
+      significantLink: play, relatedLink: [source, trailer],
+    },
+  ],
+};
 ---
 <!doctype html>
 <html lang={lang}>
@@ -22,7 +42,7 @@ const policy = 'https://werkstattl.com/legal/';
     <title>{t.title}</title>
     <meta name="description" content={t.description} />
     <meta name="theme-color" content="#faf9f6" />
-    <link rel="canonical" href={url(home[lang])} />
+    <link rel="canonical" href={canonical} />
     <link rel="alternate" hreflang="en" href={url(home.en)} />
     <link rel="alternate" hreflang="de" href={url(home.de)} />
     <link rel="alternate" hreflang="x-default" href={url(home.en)} />
@@ -30,12 +50,20 @@ const policy = 'https://werkstattl.com/legal/';
     <link rel="apple-touch-icon" href={`${base}apple-touch-icon.png`} />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="PocketAloud" />
-    <meta property="og:url" content={url(home[lang])} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={locale[lang]} />
+    <meta property="og:locale:alternate" content={locale[other]} />
     <meta property="og:title" content={t.title} />
     <meta property="og:description" content={t.description} />
-    <meta property="og:image" content={url(`${base}morning-train.webp`)} />
-    <meta property="og:image:alt" content={t.cover} />
+    <meta property="og:image" content={url(poster)} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="675" />
+    <meta property="og:image:alt" content={t.poster} />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={url(poster)} />
+    <meta name="twitter:image:alt" content={t.poster} />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(metadata).replace(/</g, '\\u003c')} />
   </head>
   <body>
     <a class="skip" href="#content">{t.skip}</a>
@@ -70,18 +98,31 @@ const policy = 'https://werkstattl.com/legal/';
               {t.code}<span aria-hidden="true">↗</span>
             </a>
           </div>
-          <p class="note">{t.oldName}</p>
+          <p class="note">{t.free}</p>
         </div>
         <Player lang={lang} />
       </section>
       <section class="wrap section" id="guide" aria-labelledby="how-title">
         <div>
           <h2 id="how-title">{t.how}</h2>
+          <a class="trailer" href={trailer} target="_blank" rel="noopener noreferrer"
+             aria-label={`${t.trailer}, 0:26, ${t.newTab}`}>
+            <span class="poster">
+              <img src={poster} width="1200" height="675" loading="lazy" decoding="async" alt="" />
+              <span class="duration" aria-hidden="true">
+                <svg viewBox="0 0 16 16" width="15" height="15" fill="currentColor"><path d="M3 1.5v13L14 8z" /></svg>
+                0:26
+              </span>
+            </span>
+            <span class="trailer-label">{t.trailer} <span aria-hidden="true">↗</span></span>
+          </a>
+        </div>
+        <div>
+          <ol>
+            {t.steps.map(([title, detail], i) => <li><span aria-hidden="true">0{i+1}</span><div><h3>{title}</h3><p>{detail}</p></div></li>)}
+          </ol>
           <a class="guide-link" href={`${source}/blob/main/docs/USAGE.md`}>{t.guide} <span aria-hidden="true">↗</span></a>
         </div>
-        <ol>
-          {t.steps.map(([title, detail], i) => <li><span aria-hidden="true">0{i+1}</span><div><h3>{title}</h3><p>{detail}</p></div></li>)}
-        </ol>
       </section>
       <section class="wrap section" id="faq" aria-labelledby="faq-title">
         <h2 id="faq-title">{t.faq}</h2>
