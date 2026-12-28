@@ -116,6 +116,7 @@ const voice = selection.voices[0];
     }
   };
   seek.oninput = () => { audio.currentTime = Number(seek.value); update(); };
+  document.querySelector('.trailer')?.addEventListener('click', () => audio.pause());
   audio.onplay = audio.onpause = state;
   audio.onloadedmetadata = () => {
     if (Number.isFinite(audio.duration) && audio.duration > 0) seek.max = String(audio.duration);

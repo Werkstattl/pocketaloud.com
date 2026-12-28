@@ -1,6 +1,6 @@
 # PocketAloud website
 
-English and German product pages for [PocketAloud for Android](https://github.com/Werkstattl/pocketaloud), formerly NativeVoice. The website plays recorded examples. The Android app generates speech on the device.
+The [English](https://pocketaloud.com/) and [German](https://pocketaloud.com/de/) product pages introduce [PocketAloud for Android](https://github.com/Werkstattl/pocketaloud). The website plays recorded examples. The Android app generates speech on the device.
 
 ## Local development
 
@@ -11,7 +11,7 @@ npm ci --ignore-scripts
 npm run dev
 ```
 
-Run `npm run verify` for Astro type checking, a static build and the tests against `dist/`. Run `npm run preview` to serve the build. To reproduce the GitHub project path before the domain switch:
+Run `npm run verify` for Astro type checking, a static build and the tests against `dist/`. Run `npm run preview` to serve the build. To test the GitHub project path used in pull request checks:
 
 ```sh
 export SITE_URL=https://werkstattl.github.io/pocketaloud.com/
@@ -19,7 +19,8 @@ npm run verify
 npm run preview
 ```
 
-- `src/copy.ts`: English and German copy, including the Play name transition.
+- `src/copy.ts`: English and German page copy, search descriptions and image descriptions.
+- `src/components/Home.astro`: localized sharing cards, WebSite and WebPage metadata and a link to the [English trailer](https://www.youtube.com/watch?v=qldeh4Vk5ys). Both pages serve their own `public/trailer-{en,de}.jpg` preview from the PocketAloud artwork. The link opens YouTube in a new tab without sending a referrer. No YouTube player, script or image loads on this site.
 - `src/components/Player.astro`: the sample player. The native audio control remains available without JavaScript.
 - `src/voices.json`: original passages and the voice catalogue. Each 84-character waveform encodes the relative RMS level of equal time slices using the alphabet in `Player.astro`.
 - `public/voices/`: short mono MP3 samples. Selecting a different voice stops playback. No text is uploaded or synthesized in the browser.
