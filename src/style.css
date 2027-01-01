@@ -109,6 +109,12 @@ footer div { margin-right: auto; gap: .35rem; }
 footer div img { margin-right: .4rem; }
 footer div a { font-weight: 660; color: var(--ink); }
 footer a { display: inline-flex; align-items: center; }
+.language-code { display: none; }
+.library-link[aria-current] { color: var(--blue); text-decoration: underline; text-underline-offset: .4em; }
+@media (min-width: 801px) and (max-width: 960px) {
+  header, nav { gap: 1.15rem; }
+  nav a[href$="#guide"] { display: none; }
+}
 @media (max-width: 990px) {
   .wrap { width: 91%; }
   .hero { gap: 4%; }
@@ -122,7 +128,8 @@ footer a { display: inline-flex; align-items: center; }
 @media (max-width: 800px) {
   .wrap { width: min(560px,89%); }
   header { gap: .5rem; min-height: 80px; }
-  nav { display: none; }
+  nav { gap: 0; }
+  nav a:not(.library-link) { display: none; }
   .brand { font-size: 1.33rem; gap: 9px; }
   .brand img { width: 33px; height: 33px; }
   .locale { font-size: .9rem; padding-inline: 12px; }
@@ -147,6 +154,15 @@ footer a { display: inline-flex; align-items: center; }
   footer { padding-block: 1.2rem; column-gap: 1rem; row-gap: 0; font-size: .85rem; }
   footer div { flex-basis: 100%; }
 }
+@media (max-width: 480px) {
+  header { gap: .9rem; }
+  .locale svg, .language-name { display: none; }
+  .language-code { display: inline; }
+  .locale { padding-inline: 10px; }
+  .brand { font-size: 1.18rem; gap: .42rem; }
+  .brand img { width: 30px; height: 30px; }
+  nav { font-size: .9rem; }
+}
 @media (max-width: 420px) {
   .wrap { width: 90%; }
   .eyebrow { font-size: .68rem; letter-spacing: .075em; gap: 8px; }
@@ -157,7 +173,8 @@ footer a { display: inline-flex; align-items: center; }
   .choices select { font-size: .9rem; }
 }
 @media (max-width: 360px) {
-  .source span, .locale svg, .source svg { display: none; }
+  header { gap: .55rem; flex-wrap: wrap; }
+  .source span, .source svg { display: none; }
   .actions a { font-size: .8rem; gap: 5px; }
   .store { padding-inline: 12px; }
   .hero { padding-top: 2rem; }

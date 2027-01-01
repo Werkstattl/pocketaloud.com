@@ -20,10 +20,19 @@ npm run preview
 ```
 
 - `src/copy.ts`: English and German page copy, search descriptions and image descriptions.
-- `src/components/Home.astro`: localized sharing cards, WebSite and WebPage metadata and a link to the [English trailer](https://www.youtube.com/watch?v=qldeh4Vk5ys). Both pages serve their own `public/trailer-{en,de}.jpg` preview from the PocketAloud artwork. The link opens YouTube in a new tab without sending a referrer. No YouTube player, script or image loads on this site.
+- `src/components/Layout.astro`: shared navigation, localized sharing cards, canonical and language links, WebSite and page metadata.
+- `src/components/Home.astro`: the product page and a link to the [English trailer](https://www.youtube.com/watch?v=qldeh4Vk5ys). Both pages serve their own `public/trailer-{en,de}.jpg` preview from the PocketAloud artwork. The link opens YouTube in a new tab without sending a referrer. No YouTube player, script or image loads on this site.
 - `src/components/Player.astro`: the sample player. The native audio control remains available without JavaScript.
 - `src/voices.json`: original passages and the voice catalogue. Each 84-character waveform encodes the relative RMS level of equal time slices using the alphabet in `Player.astro`.
 - `public/voices/`: short mono MP3 samples. Selecting a different voice stops playback. No text is uploaded or synthesized in the browser.
+
+## Adding a guide
+
+Add `src/guides/en/<id>.md` and `src/guides/de/<id>.md` with `slug`, `title`, `summary` and screenshot `alt` in the frontmatter. Use a short URL-safe slug per language. Start the body with an introductory paragraph and use `##` for sections. Link third-party instructions to the original documentation. Check menu labels and paid features against the released app.
+
+Register the common filename as `id` in `src/guides.ts`, with an SVG path and the screenshot name. The order there controls both indexes and the next-article links. `public/screens/{en,de}-<screen>.webp` contains localized PocketAloud screenshots from the Android store artwork originals, resized to 672 × 1316. Reuse an existing pair if it matches the instructions.
+
+The static routes `/guides/` and `/de/ratgeber/`, language switcher, article metadata and sitemap all use the same pairs. Verify both base paths, then check the new pages on mobile and desktop. No CMS, database or third-party player is needed.
 
 ## Deployment
 

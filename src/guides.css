@@ -1,0 +1,75 @@
+.library, .reading { padding-block: clamp(2.2rem, 5vw, 4.5rem); }
+.library-intro { display: grid; grid-template-columns: 1fr 48%; gap: 6%; align-items: center; margin-bottom: clamp(2rem, 5vw, 4rem); }
+.library-intro img { display: block; width: 100%; height: auto; border-radius: 22px; }
+.library-intro h1 { margin-block: .3em .16em; }
+.guide-card {
+  display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: clamp(1.5rem, 3.2vw, 3.4rem);
+  border-top: 1px solid var(--line); padding-block: clamp(1.65rem, 3vw, 2.5rem);
+}
+.guide-card h2 { font-size: clamp(1.85rem, 2.7vw, 2.4rem); letter-spacing: -.035em; text-wrap: pretty; }
+.guide-card p { color: var(--sub); margin-top: .55rem; max-width: 68ch; text-wrap: pretty; }
+.stamp, .arrow { display: grid; place-items: center; border-radius: 50%; }
+.stamp { width: 4.4rem; height: 4.4rem; color: var(--blue); background: #e5e9ff; }
+.epub { color: #a63f24; background: #ffe6d6; }
+.engine { color: #006661; background: #d6efea; }
+.privacy { color: #5e41a4; background: #efe7fc; }
+.wav { color: #855000; background: #ffedc5; }
+.arrow { color: var(--blue); border: 1px solid var(--line); width: 2.8rem; height: 2.8rem; font-size: 1.5rem; }
+.guide-card:is(:hover, :focus-visible) .arrow { background: var(--blue); color: white; }
+
+.reading { display: grid; grid-template-columns: minmax(0, 1fr) 36%; column-gap: 7%; grid-template-rows: auto 1fr; }
+.trail { display: flex; justify-content: space-between; font-size: .97rem; font-weight: 630; color: var(--blue); }
+.trail a:hover { text-decoration: underline; }
+.trail a:last-child { display: none; }
+.lead h1 { font-size: clamp(2.7rem, 5.2vw, 4.6rem); line-height: 1.04; letter-spacing: -.048em; text-wrap: balance; margin: .45em 0; }
+.reading, .guide-card { overflow-wrap: anywhere; hyphens: auto; }
+.prose { font-size: 1.12rem; line-height: 1.75; color: #323f56; }
+.prose > p:first-child { font: 430 1.54rem/1.45 Newsreader, Georgia, serif; color: var(--sub); }
+.prose h2 { font-size: clamp(1.95rem, 2.8vw, 2.45rem); line-height: 1.15; margin-block: 1.25em .45em; color: var(--ink); text-wrap: pretty; }
+.prose p + p, .prose :is(ul,ol) { margin-block: 1em; }
+.prose :is(ul,ol) { list-style: revert; padding-left: 1.45em; }
+.prose li { display: list-item; padding-left: .35em; }
+.prose li + li { margin-top: .7em; }
+.prose li::marker { color: var(--blue); font-weight: 700; }
+.prose strong { font-weight: 680; color: var(--ink); }
+.prose :is(p, li) a { color: var(--blue); text-decoration: underline; text-underline-offset: .18em; }
+.prose p a { font-size: .75em; vertical-align: super; margin-left: .18em; }
+.prose :is(#sources,#quellen) { font: 650 1rem/1.4 'DM Sans',sans-serif; letter-spacing: 0; margin-top: 2rem; }
+.prose :is(#sources,#quellen) + ul { list-style: none; padding: 0; font-size: .92rem; margin-top: .3rem; }
+.prose :is(#sources,#quellen) + ul li { padding: 0; margin-top: .2rem; }
+.prose .actions { margin-block: 2.2rem; }
+.next { display: block; padding-block: 1.8rem 1rem; border-top: 1px solid var(--line); font: 460 1.8rem/1.2 Newsreader,Georgia,serif; letter-spacing: -.025em; color: var(--ink); }
+.next .eyebrow { font-family: 'DM Sans',sans-serif; margin-bottom: 1rem; }
+.reading aside { grid-area: 1 / 2 / 3; min-width: 0; }
+.reading .player > .eyebrow { padding: 1.4rem 1.35rem 0; }
+.reading .player-body { padding: 1.2rem 1.35rem 1.5rem; }
+.reading .choices svg { display: none; }
+.reading select { padding-left: 11px; }
+.reading blockquote { font-size: 1.35rem; }
+.reading figure { width: min(100%, 336px); margin: 3rem auto 0; }
+.reading figure img { display: block; width: 100%; height: auto; border-radius: 1.2rem; box-shadow: 0 0 0 1px #11214b12, 0 10px 24px #2c345917; }
+.reading figcaption { margin-top: 1.2rem; font-size: .93rem; color: var(--sub); }
+@media (max-width: 960px) {
+  .reading { grid-template-columns: minmax(0, 1fr) 40%; column-gap: 4%; }
+  .reading .choices { flex-direction: column; align-items: stretch; }
+}
+@media (max-width: 800px) {
+  .library-intro { grid-template-columns: 1fr; gap: 1.7rem; }
+  .library-intro img { aspect-ratio: 2.4; object-fit: cover; object-position: center 38%; border-radius: 16px; }
+  .guide-card { gap: 1rem; grid-template-columns: auto 1fr; align-items: start; }
+  .guide-card h2 { font-size: 1.65rem; line-height: 1.14; }
+  .guide-card p { font-size: .96rem; }
+  .stamp { width: 2.65rem; height: 2.65rem; }
+  .stamp svg { width: 22px; }
+  .arrow { display: none; }
+  .reading { display: block; }
+  .trail a:last-child { display: block; }
+  .lead h1 { font-size: clamp(2.2rem, 10.1vw, 3.2rem); margin-block: .65em; }
+  .prose { font-size: 1.035rem; line-height: 1.68; }
+  .prose > p:first-child { font-size: 1.34rem; }
+  .reading aside { margin-top: 2rem; }
+  .reading .choices { flex-direction: row; }
+  .reading .player-body { padding: 1.1rem; }
+  .reading .player > .eyebrow { padding: 1.1rem 1.1rem 0; }
+  .reading figure { width: min(92%, 310px); margin-top: 2rem; }
+}

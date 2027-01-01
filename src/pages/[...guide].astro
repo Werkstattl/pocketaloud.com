@@ -1,0 +1,47 @@
+---
+import Layout from '../components/Layout.astro';
+import Guide from '../components/Guide.astro';
+import { copy } from '../copy';
+import { guides, guidePaths } from '../guides';
+import { library, type Language } from '../paths';
+import '../guides.css';
+
+export function getStaticPaths() {
+  return guidePaths.flatMap(paths => (['en', 'de'] as const).map(lang => ({
+    params: { guide: paths[lang].slice(import.meta.env.BASE_URL.length, -1) },
+    props: { lang },
+  })));
+}
+interface Props { lang: Language }
+const { lang } = Astro.props;
+const current = guides.find(guide => guide.paths[lang] === Astro.url.pathname);
+const t = copy[lang];
+const description = lang === 'de'
+  ? 'Lass dir E-Books vorlesen, wechsle die Android-Stimme oder speichere einen Text als Audiodatei.'
+  : 'Listen to e-books, change your Android voice or turn a passage into an audio file.';
+---
+{current ? <Guide lang={lang} guide={current} /> : (
+  <Layout lang={lang} paths={library} type="CollectionPage" title={`${t.guides} | PocketAloud`} description={description}>
+    <div class="wrap library">
+      <div class="library-intro">
+        <div>
+          <p class="eyebrow">{t.eyebrow}</p>
+          <h1>{t.guides}</h1>
+          <p class="intro">{description}</p>
+        </div>
+        <img src={`${import.meta.env.BASE_URL}morning-train.webp`} width="1200" height="675" alt="" />
+      </div>
+      <div class="catalogue">
+        {guides.map(guide => (
+          <a class="guide-card" href={guide.paths[lang]}>
+            <span class={`stamp ${guide.id}`} aria-hidden="true">
+              <svg width="30" height="30" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" fill="none"><path d={guide.icon} /></svg>
+            </span>
+            <div><h2>{guide[lang].frontmatter.title}</h2><p>{guide[lang].frontmatter.summary}</p></div>
+            <span class="arrow" aria-hidden="true">→</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </Layout>
+)}

@@ -26,6 +26,8 @@ for (const [locale, page] of [['en', ''], ['de', 'de/']]) {
     assert.ok(html.includes('https://werkstattl.com/legal/nativevoice-privacy/'));
     assert.ok(html.includes('https://werkstattl.com/legal/nativevoice-terms-of-use/'));
     assert.match(html, /Premium/);
+    assert.match(html, /3×/);
+    assert.doesNotMatch(html, /\(beta\)/i);
     assert.match(html, /<audio\b[^>]*preload="none"/);
     assert.doesNotMatch(html, /<iframe\b|\sautoplay\b|<form\b/i);
     for (const [, ref] of html.matchAll(/\b(?:src|href)="([^"]+)"/g)) {

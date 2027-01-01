@@ -1,0 +1,103 @@
+---
+import { copy } from '../copy';
+import { home, library, playStore, source, trailer, type Paths } from '../paths';
+import '../style.css';
+
+interface Props {
+  lang: keyof typeof copy;
+  paths?: Paths;
+  title?: string;
+  description?: string;
+  type?: 'WebPage' | 'CollectionPage' | 'Article';
+}
+const { lang, paths = home, type = 'WebPage' } = Astro.props;
+const t = copy[lang];
+const base = import.meta.env.BASE_URL;
+const title = Astro.props.title ?? t.title;
+const description = Astro.props.description ?? t.description;
+const anchor = type === 'WebPage' ? '' : home[lang];
+const other = lang === 'en' ? 'de' : 'en';
+const url = (path: string) => new URL(path, Astro.site).href;
+const play = playStore(lang);
+const policy = 'https://werkstattl.com/legal/';
+const poster = `${base}trailer-${lang}.jpg`;
+const locale = { en: 'en_US', de: 'de_DE' };
+const canonical = url(paths[lang]);
+const siteId = url(`${home.en}#website`);
+const metadata = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite', '@id': siteId, name: 'PocketAloud', url: url(home.en),
+      inLanguage: ['en', 'de'],
+      publisher: { '@type': 'Organization', name: 'Werkstattl', url: 'https://werkstattl.com/' },
+    },
+    {
+      '@type': type, url: canonical, name: title, description,
+      isPartOf: { '@id': siteId }, inLanguage: lang, image: url(poster),
+      ...(type === 'WebPage' && { significantLink: play, relatedLink: [source, trailer] }),
+      ...(type === 'Article' && {
+        headline: title, author: { '@type': 'Organization', name: 'Werkstattl', url: 'https://werkstattl.com/' },
+      }),
+    },
+  ],
+};
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#faf9f6" />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="en" href={url(paths.en)} />
+    <link rel="alternate" hreflang="de" href={url(paths.de)} />
+    <link rel="alternate" hreflang="x-default" href={url(paths.en)} />
+    <link rel="icon" type="image/svg+xml" href={`${base}icon.svg`} />
+    <link rel="apple-touch-icon" href={`${base}apple-touch-icon.png`} />
+    <meta property="og:type" content={type === 'Article' ? 'article' : 'website'} />
+    <meta property="og:site_name" content="PocketAloud" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={locale[lang]} />
+    <meta property="og:locale:alternate" content={locale[other]} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={url(poster)} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="675" />
+    <meta property="og:image:alt" content={t.poster} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={url(poster)} />
+    <meta name="twitter:image:alt" content={t.poster} />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(metadata).replace(/</g, '\\u003c')} />
+  </head>
+  <body>
+    <a class="skip" href="#content">{t.skip}</a>
+    <header class="wrap">
+      <a class="brand" href={home[lang]}><img src={`${base}icon.svg`} width="38" height="38" alt="" />PocketAloud</a>
+      <nav aria-label={t.nav}>
+        <a href={type === 'CollectionPage' ? `${home[lang]}#listen` : '#listen'}>{t.listen}</a>
+        <a href={`${anchor}#guide`}>{t.how}</a>
+        <a href={`${anchor}#faq`}>{t.faq}</a>
+        <a class="library-link" href={library[lang]} aria-current={type === 'CollectionPage' ? 'page' : undefined}>{t.guides}</a>
+      </nav>
+      <a class="locale" href={paths[other]} lang={other} hreflang={other} aria-label={t.switchTo}>
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9.6"/><ellipse cx="12" cy="12" rx="4.2" ry="9.6"/><path d="M2.5 12h19"/></svg>
+        <span class="language-name">{t.switchTo}</span>
+        <span class="language-code">{other.toUpperCase()}</span>
+      </a>
+    </header>
+    <main id="content">
+      <slot />
+    </main>
+    <footer class="wrap">
+      <div><img src={`${base}icon.svg`} width="27" height="27" alt="" />{t.by} <a href="https://werkstattl.com/">Werkstattl</a></div>
+      <a href={`${policy}nativevoice-privacy/`}>{t.privacy}</a>
+      <a href={`${policy}nativevoice-terms-of-use/`}>{t.terms}</a>
+      <a href={`${policy}legal-notice/`}>{t.legal}</a>
+    </footer>
+  </body>
+</html>

@@ -1,8 +1,11 @@
 import type { APIRoute } from 'astro';
+import { home } from '../paths';
+import { guidePaths } from '../guides';
 
 export const GET: APIRoute = ({ site }) => {
-  const root = new URL(import.meta.env.BASE_URL, site);
-  const urls = ['', 'de/'].map(path => `<url><loc>${new URL(path, root)}</loc></url>`);
+  const urls = [home, ...guidePaths].flatMap(pair =>
+    Object.values(pair).map(path => `<url><loc>${new URL(path, site)}</loc></url>`)
+  );
   return new Response(`<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.join('')}</urlset>`, {
     headers: { 'Content-Type': 'application/xml' },

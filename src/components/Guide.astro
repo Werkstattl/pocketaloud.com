@@ -1,0 +1,42 @@
+---
+import Layout from './Layout.astro';
+import Player from './Player.astro';
+import { copy } from '../copy';
+import { guides } from '../guides';
+import { library, playStore, type Language } from '../paths';
+
+interface Props { lang: Language; guide: typeof guides[number] }
+const { lang, guide } = Astro.props;
+const t = copy[lang];
+const { Content, frontmatter: { title, summary, alt } } = guide[lang];
+const next = guides[(guides.indexOf(guide) + 1) % guides.length];
+---
+<Layout lang={lang} paths={guide.paths} type="Article" title={title} description={summary}>
+  <div class="wrap reading">
+    <div class="lead">
+      <div class="trail">
+        <a href={library[lang]}>← {t.guides}</a>
+        <a href="#listen">{t.listen} ↓</a>
+      </div>
+      <h1>{title}</h1>
+    </div>
+    <article class="prose">
+      <Content />
+      <div class="actions">
+        <a class="store" href={playStore(lang)}>{t.store} <span aria-hidden="true">↗</span></a>
+      </div>
+      <a class="next" href={next.paths[lang]}>
+        <span class="eyebrow">{lang === 'de' ? 'Weiterlesen' : 'Read next'} →</span>
+        {next[lang].frontmatter.title}
+      </a>
+    </article>
+    <aside aria-label={t.listen}>
+      <Player lang={lang} compact />
+      <figure>
+        <img src={`${import.meta.env.BASE_URL}screens/${lang}-${guide.screen}.webp`}
+          alt={alt} loading="lazy" width="672" height="1316" />
+        <figcaption aria-hidden="true">{alt}</figcaption>
+      </figure>
+    </aside>
+  </div>
+</Layout>

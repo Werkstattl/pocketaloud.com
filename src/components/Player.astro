@@ -2,15 +2,17 @@
 import { copy } from '../copy';
 import samples from '../voices.json';
 
-interface Props { lang: keyof typeof copy }
-const { lang } = Astro.props;
+interface Props { lang: keyof typeof copy; compact?: boolean }
+const { lang, compact } = Astro.props;
 const t = copy[lang];
 const base = import.meta.env.BASE_URL;
 const selection = samples[lang];
 const voice = selection.voices[0];
 ---
 <section class="player" id="listen" aria-label={t.listen} data-play={t.play} data-pause={t.pause} data-error={t.error}>
-  <img class="cover" src={`${base}morning-train.webp`} width="1200" height="675" fetchpriority="high" alt={t.cover} />
+  {compact ? <p class="eyebrow">{t.listen}</p> : (
+    <img class="cover" src={`${base}morning-train.webp`} width="1200" height="675" fetchpriority="high" alt={t.cover} />
+  )}
   <div class="player-body">
     <div class="choices" hidden>
       <label>
