@@ -34,6 +34,12 @@ Register the common filename as `id` in `src/guides.ts`, with an SVG path and th
 
 The static routes `/guides/` and `/de/ratgeber/`, language switcher, article metadata and sitemap all use the same pairs. Verify both base paths, then check the new pages on mobile and desktop. No CMS, database or third-party player is needed.
 
+## Language samples and comparisons
+
+`src/languages.ts` pairs the English and German descriptions, example text and FAQ for each speech language in `src/voices.json`. Its code selects the recording, independently of the page locale. Keep `/voices/<slug>/` and `/de/stimmen/<slug>/` paired in the sitemap. The English directories share `dist/voices/` with the original MP3 files. Test the recordings with and without JavaScript, including switching speakers mid-sentence.
+
+FAQ entries in `src/copy.ts` may include guide IDs after the question and answer. These resolve to the localized guide titles and URLs. For comparisons, identify PocketAloud as our app, link to the competing product’s documentation and distinguish a reader from an Android speech engine. Recheck plan restrictions and file formats against the current listings when editing either translation.
+
 ## Deployment
 
 GitHub Pages uses GitHub Actions. Pull requests to `main` run the checks without deploying. A push to `main` builds, tests and publishes `dist/`; the workflow can also be started manually on `main`. The deploy job alone receives the Pages write and OIDC permissions.

@@ -15,7 +15,8 @@ const t = copy[lang];
 const base = import.meta.env.BASE_URL;
 const title = Astro.props.title ?? t.title;
 const description = Astro.props.description ?? t.description;
-const anchor = type === 'WebPage' ? '' : home[lang];
+const isHome = paths === home;
+const anchor = isHome ? '' : home[lang];
 const other = lang === 'en' ? 'de' : 'en';
 const url = (path: string) => new URL(path, Astro.site).href;
 const play = playStore(lang);
@@ -35,7 +36,8 @@ const metadata = {
     {
       '@type': type, url: canonical, name: title, description,
       isPartOf: { '@id': siteId }, inLanguage: lang, image: url(poster),
-      ...(type === 'WebPage' && { significantLink: play, relatedLink: [source, trailer] }),
+      ...(type === 'WebPage' && { significantLink: play }),
+      ...(isHome && { relatedLink: [source, trailer] }),
       ...(type === 'Article' && {
         headline: title, author: { '@type': 'Organization', name: 'Werkstattl', url: 'https://werkstattl.com/' },
       }),
@@ -81,7 +83,7 @@ const metadata = {
       <nav aria-label={t.nav}>
         <a href={type === 'CollectionPage' ? `${home[lang]}#listen` : '#listen'}>{t.listen}</a>
         <a href={`${anchor}#guide`}>{t.how}</a>
-        <a href={`${anchor}#faq`}>{t.faq}</a>
+        <a href={type === 'WebPage' ? '#faq' : `${home[lang]}#faq`}>{t.faq}</a>
         <a class="library-link" href={library[lang]} aria-current={type === 'CollectionPage' ? 'page' : undefined}>{t.guides}</a>
       </nav>
       <a class="locale" href={paths[other]} lang={other} hreflang={other} aria-label={t.switchTo}>

@@ -105,5 +105,9 @@ test('all 30 voices have a local MP3, duration, waveform and transcript', () => 
   }
   assert.equal(files.length, 30);
   assert.equal(new Set(files).size, 30);
-  assert.deepEqual(files.sort(), readdirSync('dist/voices').sort());
+  const entries = readdirSync('dist/voices', { withFileTypes: true });
+  const pageDirs = entries.filter(entry => entry.isDirectory());
+  assert.equal(pageDirs.length, Object.keys(languages).length);
+  for (const dir of pageDirs) assert.deepEqual(readdirSync(`dist/voices/${dir.name}`), ['index.html']);
+  assert.deepEqual(files.sort(), entries.filter(entry => !entry.isDirectory()).map(entry => entry.name).sort());
 });

@@ -1,0 +1,33 @@
+.voice-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 5%; padding-block: clamp(3rem, 5vw, 5rem); }
+.voice-intro h1 { font-size: clamp(3.2rem, 5.45vw, 5rem); line-height: 1.04; letter-spacing: -.05em; text-wrap: balance; }
+.voice-intro h1, .practice h2 { overflow-wrap: anywhere; hyphens: auto; }
+.voice-intro a.eyebrow { width: fit-content; }
+.voice-intro a.eyebrow:hover, .practice a:hover { text-decoration: underline; text-underline-offset: .25em; }
+.samples .cover { aspect-ratio: 3.65; object-position: 50% 71%; }
+.recordings { padding: clamp(1.15rem, 2vw, 1.9rem); }
+.sample-label { display: flex; justify-content: space-between; align-items: baseline; gap: .3rem; font-size: .92rem; color: var(--sub); }
+.samples blockquote { min-height: 0; margin: .7em 0; }
+.recording { border-top: 1px solid #e4e6ed; }
+.audition { display: grid; grid-template-columns: 2.65rem 5.75rem minmax(0,1fr) auto; align-items: center; gap: .85rem; width: 100%; border: none; background: none; padding: .6rem 0; text-align: left; }
+.audition .wave { height: 2rem; }
+.speaker, .fallback-name { font-weight: 640; }
+.listen-icon { display: grid; place-items: center; width: 100%; aspect-ratio: 1; background: #eaf0ff; color: var(--blue); border-radius: 50%; }
+.audition:is(:hover, .playing) .listen-icon { background: var(--blue); color: white; }
+.audition:not(.playing) .pause, .audition.playing .triangle { display: none; }
+.practice h2 { margin-top: .5em; font-size: clamp(2.25rem, 3.8vw, 3.1rem); }
+.practice p.eyebrow { color: var(--blue); font-size: .79rem; }
+.practice p.example { border-left: 3px solid var(--blue); padding-left: 1rem; color: var(--ink); margin-block: 1.25rem; font: 440 1.5rem/1.45 Newsreader, Georgia, serif; }
+.practice a { color: var(--blue); font-weight: 620; }
+@media (max-width: 1000px) {
+  .voice-intro h1 { font-size: 4.85vw; }
+  .audition { gap: .55rem; grid-template-columns: 2.45rem 5.25rem minmax(0,1fr) auto; font-size: .94rem; }
+}
+@media (max-width: 800px) {
+  .voice-hero { grid-template-columns: minmax(0,1fr); gap: 1.7rem; padding-block: 2rem 3rem; }
+  .voice-intro h1 { font-size: clamp(2.05rem, 9.9vw, 3.7rem); margin-block: .48em .38em; }
+  .samples .cover { aspect-ratio: 3.5; }
+  .recordings { padding: 1rem; }
+  .sample-label { font-size: .84rem; }
+  .practice p.eyebrow { font-size: .7rem; }
+  .practice h2 { margin-top: .35em; }
+}

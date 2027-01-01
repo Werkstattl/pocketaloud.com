@@ -1,0 +1,128 @@
+---
+import Layout from './Layout.astro';
+import VoiceLinks from './VoiceLinks.astro';
+import { copy } from '../copy';
+import { findGuide } from '../guides';
+import type { languages } from '../languages';
+import { playStore, type Language } from '../paths';
+import '../voices.css';
+
+interface Props { lang: Language; language: typeof languages[number] }
+const { lang, language } = Astro.props;
+const { code, paths, sample, example } = language;
+const t = copy[lang];
+const text = language[lang];
+const de = lang === 'de';
+const base = import.meta.env.BASE_URL;
+const speakers = new Intl.ListFormat(lang).format(sample.voices.map(voice => voice.name));
+const title = de ? `${text.name}: Offline-Sprachausgabe für Android` : `${text.name} text to speech for Android`;
+const description = de
+  ? `Hör dir ${speakers} im direkten Vergleich an. Mit PocketAloud kannst du dir Texte auf Android kostenlos und offline vorlesen lassen.`
+  : `Compare ${speakers} reading the same passage. Listen to ${text.name} text offline for free on Android with PocketAloud.`;
+const guide = findGuide(language.guide);
+const tag = code === 'pt' ? 'pt-BR' : code === 'en' ? 'en-US' : code;
+---
+<Layout lang={lang} paths={paths} title={`${title} | PocketAloud`} description={description}>
+  <div class="wrap voice-hero">
+    <div class="voice-intro">
+      <a class="eyebrow" href="#voices">{de ? 'Alle Sprachen' : 'All languages'} ↓</a>
+      <h1><em>{text.name}</em><br />{de ? 'vorlesen lassen' : 'text to speech'}</h1>
+      <p class="intro">{description}</p>
+      <div class="actions">
+        <a class="store" href={playStore(lang)}>{t.store} <span aria-hidden="true">↗</span></a>
+      </div>
+      <p class="note">{t.free}</p>
+    </div>
+    <section class="player samples" id="listen" aria-label={t.listen}>
+      <img class="cover" src={`${base}morning-train.webp`} width="1200" height="675" alt={t.cover} />
+      <div class="recordings">
+        <div class="sample-label"><span class="eyebrow">{t.listen}</span><span lang={tag}>{sample.name}</span></div>
+        <blockquote lang={tag}>{sample.text}</blockquote>
+        {sample.voices.map(voice => (
+          <div class="recording">
+            <button type="button" class="audition" hidden data-play={`${t.play}: ${voice.name}`}
+              data-pause={`${t.pause}: ${voice.name}`} aria-label={`${t.play}: ${voice.name}`}>
+              <span class="listen-icon" aria-hidden="true">
+                <svg viewBox="0 0 20 20" width="19" height="19" fill="currentColor">
+                  <path class="triangle" d="M5 2.8v14.4L17 10z" /><path class="pause" d="M4 3h4v14H4zm8 0h4v14h-4z" />
+                </svg>
+              </span>
+              <span class="speaker">{voice.name}</span>
+              <span class="wave" aria-hidden="true">
+                {[...voice.peaks].map(c => <i style={`height:${'0123456789abcdefghijklmnopqrstuvwxyzABCDE'.indexOf(c) * 2.5}%`} />)}
+              </span>
+              <span class="clock">0:{String(Math.ceil(voice.duration)).padStart(2, '0')}</span>
+            </button>
+            <span class="fallback-name">{voice.name}</span>
+            <audio controls preload="none" src={`${base}voices/${voice.name.toLowerCase()}.mp3`}
+              aria-label={`${t.demo}: ${voice.name}`}></audio>
+            <p class="error" role="status" hidden>{t.error}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  </div>
+  <section class="wrap section practice" aria-labelledby="practice-title">
+    <div>
+      <p class="eyebrow">{de ? 'Zum Ausprobieren in der App' : 'Try this in the app'}</p>
+      <h2 id="practice-title">{text.heading}</h2>
+    </div>
+    <div>
+      <p>{text.tip}</p>
+      <p class="example" lang={tag}>{example}</p>
+      <a href={guide.paths[lang]}>{guide[lang].frontmatter.title} →</a>
+    </div>
+  </section>
+  <section class="wrap section" id="faq" aria-labelledby="faq-title">
+    <h2 id="faq-title">{t.faq}</h2>
+    <div class="answers">
+      <details><summary>{text.question}</summary><p>{text.answer}</p></details>
+      <details>
+        <summary>{de ? 'Wie höre ich meinen eigenen Text?' : 'How do I listen to my own text?'}</summary>
+        <p>{de
+          ? `Hier hörst du kurze Aufnahmen. Füge deinen eigenen Text in der Android-App ein. Wähle unter „Stimme & Optionen“ die Sprache ${text.name} und eine Stimme aus. Tippe auf „Vorlesen“. Die App übersetzt den Text nicht.`
+          : `These are recorded samples. Paste your own text into the Android app. Under Voice & options, choose ${text.name}, pick a speaker and tap Generate Speech. This reads the original words without translating them.`}</p>
+      </details>
+    </div>
+  </section>
+  <VoiceLinks lang={lang} current={code} />
+</Layout>
+
+<script>
+  const recordings = document.querySelectorAll<HTMLElement>('.recording');
+  let current: HTMLAudioElement | undefined;
+  for (const row of recordings) {
+    const audio = row.querySelector('audio')!;
+    const button = row.querySelector('button')!;
+    const error = row.querySelector<HTMLElement>('.error')!;
+    const bars = row.querySelectorAll('i');
+    const state = () => {
+      button.classList.toggle('playing', !audio.paused);
+      button.setAttribute('aria-label', audio.paused ? button.dataset.play! : button.dataset.pause!);
+    };
+    audio.onplay = audio.onpause = state;
+    audio.ontimeupdate = () => {
+      const position = audio.currentTime / audio.duration;
+      bars.forEach((bar, i) => bar.classList.toggle('heard', i < position * bars.length));
+    };
+    audio.onended = () => { audio.currentTime = 0; state(); };
+    button.onclick = async () => {
+      if (!audio.paused) return audio.pause();
+      if (current && current !== audio) {
+        current.pause();
+        current.currentTime = 0;
+      }
+      current = audio;
+      error.hidden = true;
+      if (audio.error) audio.load();
+      try { await audio.play(); }
+      catch (e) {
+        if (current === audio && !(e instanceof DOMException && e.name === 'AbortError')) error.hidden = false;
+      }
+    };
+    audio.onerror = () => { audio.pause(); error.hidden = false; state(); };
+    row.querySelector<HTMLElement>('.fallback-name')!.hidden = true;
+    audio.controls = false;
+    button.hidden = false;
+  }
+</script>

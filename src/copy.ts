@@ -1,3 +1,7 @@
+import type { Topic } from './guides';
+
+type Question = [string, string, ...Topic[]];
+
 export const copy = {
   en: {
     title: 'PocketAloud | Offline text to speech for Android',
@@ -22,14 +26,16 @@ export const copy = {
       ['Keep listening', 'Lock your screen or switch apps. Use the media controls to pause or skip 15 seconds. Star a passage to hear it again later.'],
     ],
     questions: [
-      ['What’s free?', 'You can listen as much as you like with all 30 voices. There are no ads and no account is required. Premium lets you save or share 24 kHz WAV files from the app. It’s available as a one-time purchase or a monthly subscription.'],
-      ['Can I listen in airplane mode?', 'Yes. The voices come with the Android app. Once installed, it can detect the language and read aloud without a connection. The samples on this website are short recordings, not a live speech service.'],
+      ['What’s free?', 'You can listen as much as you like with all 30 voices. There are no ads and no account is required. Premium lets you save or share 24 kHz WAV files from the app. It’s available as a one-time purchase or a monthly subscription.', 'wav'],
+      ['Can I listen in airplane mode?', 'Yes. The voices come with the Android app. Once installed, it can detect the language and read aloud without a connection. The samples on this website are short recordings, not a live speech service.', 'compare'],
       ['Which languages can PocketAloud read aloud?', 'English (US), German, Spanish, French, Italian, Brazilian Portuguese, Russian and Hindi. PocketAloud remembers the voice you choose for each language.'],
-      ['Can I use my e-book reader?', 'If your reader supports Android text to speech, open PocketAloud and accept the terms. Under Voice & options → Use in other apps, choose PocketAloud as your preferred engine. Start reading in the reader itself. PocketAloud does not open EPUB files.'],
-      ['Where does my text go?', 'The app processes speech on your phone. It saves your draft locally, and you can turn history off or clear it without deleting favorites. Text supplied by an e-book reader through Android’s speech service stays out of your draft and history.'],
+      ['How do I change the default voice on Android?', 'In Android’s text-to-speech settings, choose the preferred engine first. To change only the speaker for one language, use Voice & options in PocketAloud.', 'engine'],
+      ['Can I use my e-book reader?', 'If your reader supports Android text to speech, open PocketAloud and accept the terms. Under Voice & options → Use in other apps, choose PocketAloud as your preferred engine. Start reading in the reader itself. PocketAloud does not open EPUB files.', 'epub'],
+      ['Where does my text go?', 'The app processes speech on your phone. It saves your draft locally, and you can turn history off or clear it without deleting favorites. Text supplied by an e-book reader through Android’s speech service stays out of your draft and history.', 'privacy'],
+      ['Can I share a web link or a PDF?', 'Share the selected words, not just the address or file. PocketAloud does not fetch web pages or scan images. If you need either feature, compare these options.', 'atvoice', 'natural'],
       ['Will I keep my favorites when I update?', 'Yes. If you used NativeVoice, update it through Google Play without uninstalling it. PocketAloud keeps your favorites, history, settings and Premium purchases.'],
       ['Which phones are supported?', 'The app supports Android 8.0 and newer on 32-bit and 64-bit ARM devices. Google Play checks compatibility with your phone.'],
-    ],
+    ] satisfies Question[],
     sitePrivacy: 'Website privacy', privacy: 'App privacy', terms: 'App terms', legal: 'Legal notice',
     privacyNote: 'This site uses no analytics or cookies. Fonts, artwork and voice samples are served here. The trailer opens on YouTube only when you follow the link. GitHub Pages logs IP addresses for security.',
     githubPolicy: 'GitHub privacy statement', by: 'An app by',
@@ -57,14 +63,16 @@ export const copy = {
       ['Weiterhören', 'Sperre den Bildschirm oder wechsle die App. Über die Mediensteuerung kannst du pausieren oder 15 Sekunden springen. Mit dem Stern merkst du dir einen Text für später.'],
     ],
     questions: [
-      ['Was ist kostenlos?', 'Du kannst dir unbegrenzt Texte mit allen 30 Stimmen vorlesen lassen, ohne Werbung und ohne Konto. Mit Premium kannst du Aufnahmen in der App als WAV-Dateien mit 24 kHz speichern und teilen. Dafür gibt es einen Einmalkauf oder ein Monatsabo.'],
-      ['Funktioniert das auch im Flugmodus?', 'Ja. Alle Stimmen sind in der Android-App enthalten. Nach der Installation erkennt die App die Sprache und liest dir Texte ohne Internetverbindung vor. Die Hörproben auf dieser Website sind kurze Aufnahmen.'],
+      ['Was ist kostenlos?', 'Du kannst dir unbegrenzt Texte mit allen 30 Stimmen vorlesen lassen, ohne Werbung und ohne Konto. Mit Premium kannst du Aufnahmen in der App als WAV-Dateien mit 24 kHz speichern und teilen. Dafür gibt es einen Einmalkauf oder ein Monatsabo.', 'wav'],
+      ['Funktioniert das auch im Flugmodus?', 'Ja. Alle Stimmen sind in der Android-App enthalten. Nach der Installation erkennt die App die Sprache und liest dir Texte ohne Internetverbindung vor. Die Hörproben auf dieser Website sind kurze Aufnahmen.', 'compare'],
       ['In welchen Sprachen liest PocketAloud vor?', 'Deutsch, Englisch (USA), Spanisch, Französisch, Italienisch, brasilianisches Portugiesisch, Russisch und Hindi. Für jede Sprache merkt sich PocketAloud deine Lieblingsstimme.'],
-      ['Kann ich meinen E-Book-Reader verwenden?', 'Wenn deine Lese-App die Android-Sprachausgabe unterstützt, öffne PocketAloud und akzeptiere die Nutzungsbedingungen. Gehe zu „Stimme & Optionen“ → „In anderen Apps nutzen“ und wähle PocketAloud als bevorzugte Engine. Starte die Vorlesefunktion im Reader. PocketAloud selbst öffnet keine EPUB-Dateien.'],
-      ['Was passiert mit meinen Texten?', 'Die Sprachausgabe läuft auf deinem Handy. Die App speichert deinen Entwurf lokal. Du kannst den Verlauf ausschalten oder leeren, ohne Favoriten zu löschen. Texte aus der Android-Sprachausgabe deines Readers landen weder im Entwurf noch im Verlauf.'],
+      ['Wie ändere ich die Standardstimme in Android?', 'Wähle in der Android-Sprachausgabe zuerst das bevorzugte Modul. Willst du nur die Stimme für eine Sprache ändern, öffne in PocketAloud „Stimme & Optionen“.', 'engine'],
+      ['Kann ich meinen E-Book-Reader verwenden?', 'Wenn deine Lese-App die Android-Sprachausgabe unterstützt, öffne PocketAloud und akzeptiere die Nutzungsbedingungen. Gehe zu „Stimme & Optionen“ → „In anderen Apps nutzen“ und wähle PocketAloud als bevorzugte Engine. Starte die Vorlesefunktion im Reader. PocketAloud selbst öffnet keine EPUB-Dateien.', 'epub'],
+      ['Was passiert mit meinen Texten?', 'Die Sprachausgabe läuft auf deinem Handy. Die App speichert deinen Entwurf lokal. Du kannst den Verlauf ausschalten oder leeren, ohne Favoriten zu löschen. Texte aus der Android-Sprachausgabe deines Readers landen weder im Entwurf noch im Verlauf.', 'privacy'],
+      ['Kann ich einen Link oder ein PDF teilen?', 'Teile den markierten Text statt der Adresse oder der Datei. PocketAloud lädt keine Webseiten und erkennt keinen Text in Bildern. Wenn du das brauchst, helfen dir diese Vergleiche.', 'atvoice', 'natural'],
       ['Bleiben meine Favoriten beim Update erhalten?', 'Ja. Wenn du bisher NativeVoice genutzt hast, aktualisiere die App über Google Play, ohne sie zu deinstallieren. Deine Favoriten, dein Verlauf, deine Einstellungen und deine Premium-Käufe bleiben erhalten.'],
       ['Welche Handys unterstützt die App?', 'PocketAloud läuft ab Android 8.0 auf ARM-Geräten mit 32 oder 64 Bit. Google Play prüft, ob die App mit deinem Handy kompatibel ist.'],
-    ],
+    ] satisfies Question[],
     sitePrivacy: 'Datenschutz der Website', privacy: 'Datenschutz der App', terms: 'Nutzungsbedingungen', legal: 'Impressum',
     privacyNote: 'Diese Website verwendet weder Analysewerkzeuge noch Cookies. Schriftarten, Bilder und Hörproben liegen direkt auf dieser Website. Erst wenn du den Trailer öffnest, wechselst du zu YouTube. GitHub Pages protokolliert IP-Adressen zu Sicherheitszwecken.',
     githubPolicy: 'Datenschutzerklärung von GitHub', by: 'Eine App von',

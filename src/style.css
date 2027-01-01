@@ -34,7 +34,9 @@ nav, .locale, .guide-link, .trailer { font-weight: 560; font-size: .96rem; }
 .locale { gap: 8px; padding: 0 16px; border: 1px solid #c9cfd9; border-radius: 30px; }
 .locale:hover { border-color: var(--blue); }
 .hero { display: grid; grid-template-columns: 1.04fr 1fr; gap: 6%; align-items: center; padding-block: clamp(4rem,6.6vw,6.8rem) clamp(5.5rem,8vw,8rem); }
-.pitch { min-width: 0; }
+.pitch, .demo-area { min-width: 0; }
+.all-voices { display: block; text-align: center; padding: 1.2rem 0 .4rem; color: var(--blue); font-weight: 580; }
+.all-voices:hover { text-decoration: underline; }
 .eyebrow { gap: 11px; font-size: .79rem; letter-spacing: .1em; font-weight: 730; text-transform: uppercase; color: var(--blue); }
 h1, h2, blockquote { font-family: Newsreader, Georgia, serif; font-weight: 460; }
 h1 { margin: .38em 0 .24em -.04em; font-size: clamp(4.25rem,7.6vw,6.65rem); line-height: .98; letter-spacing: -.058em; }
@@ -104,6 +106,7 @@ details[open] summary::after { content: '−'; }
 .answers { margin-top: -1rem; }
 .answers p { margin: 0 1.9rem 1.5rem 0; }
 .answers a { color: var(--blue); }
+.faq-guide { display: block; width: fit-content; margin: -.55rem 0 1.4rem; font-weight: 580; }
 footer { gap: 1.6rem; padding-block: 2.4rem; border-top: 1px solid var(--line); color: var(--sub); font-size: .925rem; flex-wrap: wrap; }
 footer div { margin-right: auto; gap: .35rem; }
 footer div img { margin-right: .4rem; }

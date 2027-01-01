@@ -1,0 +1,9 @@
+---
+import VoicePage from '../../components/VoicePage.astro';
+import { languages } from '../../languages';
+
+export function getStaticPaths() {
+  return languages.map(language => ({ params: { slug: language.slug.en }, props: { language } }));
+}
+---
+<VoicePage lang="en" language={Astro.props.language} />
